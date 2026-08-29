@@ -1,10 +1,10 @@
 import style from "./common.module.css";
-import issueBadge from "../../Assets/problem.png";
+import User from "../../Assets/user.png";
 
 export default function badgeRender() {
   return (
     <div className={style.badgeDiv}>
-      <img src={issueBadge} alt="Issue Icon" className={style.badgeImg} />
+      <img src={User} alt="user Icon" className={style.badgeImg} />
     </div>
   );
 }
