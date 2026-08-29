@@ -1,0 +1,10 @@
+@import "../../../index.css";
+
+.headerContainer {
+  font-size: 1.5em;
+  color: var(--heading-main);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+}

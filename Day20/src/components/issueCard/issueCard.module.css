@@ -1,0 +1,50 @@
+@import "../../index.css";
+.card {
+  color: var(--text);
+  margin: 12px 24px;
+  padding: 6px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background-color: var(--bg-card);
+}
+.headerContainer {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  gap: 24px;
+  align-items: center;
+  font-weight: 700;
+  width: 100%;
+}
+.headerContainer h3{
+  color:var(--heading-side);
+}
+.cardBodyContainer {
+  display: flex;
+  gap: 24px 12px;
+}
+
+.cardContainerSection {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+}
+.issueCardContainer {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  background-color: var(--bg-section);
+  overflow: hidden;
+  border-radius: 12px;
+  padding: 12px 0px;
+}
+.issueContainerHeader {
+  color: var(--heading-side);
+  font-size: 2em;
+}
