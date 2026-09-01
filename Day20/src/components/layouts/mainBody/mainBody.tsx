@@ -17,7 +17,13 @@ export function MainBody() {
   const [sortBy, setSortBy] = useState<SortType>("DUE");
   const [searchVal, setSearchVal] = useState("");
   const [data, setData] = useState<IssueDataType[]>(issues);
-  const handleCreate = (newIssue: IssueDataType) => {
+  const handleCreate = (newIssue: IssueDataType,isUpdate:boolean) => {
+   if(isUpdate){
+    setData((prevData)=>{
+      const updated=prevData.map((item)=>item.id===newIssue.id ? newIssue : item);
+      return updated;
+    });
+   }else 
     setData((prevData) => [...prevData, newIssue]);
   };
   const handleClick = (e: React.MouseEvent<HTMLButtonElement>) => {

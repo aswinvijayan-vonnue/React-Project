@@ -1,15 +1,15 @@
 :root {
-  --text: #8B949E;
+  --text: #8b949e;
   --text-h: #08060d;
-  --bg-main: #0D1117;
-  --bg-section: #161B22;
-  --bg-card: #21262D;
-  --heading-main:#FFFFFF;
-  --heading-side: #C9D1D9;
+  --bg-main: #0d1117;
+  --bg-section: #161b22;
+  --bg-card: #21262d;
+  --heading-main: #ffffff;
+  --heading-side: #c9d1d9;
   --border: #4a4848;
   --code-bg: #f4f3ec;
-  --green-color:#098509;
-  --red-color: #af1a1a;
+  --green-color: #098509;
+  --red-color: #dc2626;
   --gray-color: #6e6767;
   --heading-color: #1c7f5c;
   --shadow:
@@ -19,14 +19,15 @@
   letter-spacing: 0.18px;
   color: var(--text);
   background: var(--bg);
-
 }
 
 #root {
   width: 100%;
   margin: 0 auto;
 }
-h1,h2,h3{
+h1,
+h2,
+h3 {
   margin: 0;
 }
 

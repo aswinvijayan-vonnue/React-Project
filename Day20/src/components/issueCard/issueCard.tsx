@@ -4,26 +4,47 @@ import Calendar from "../common/calendar";
 import { PriorityBadge } from "../common/priorityBadge";
 import { StatusBadge } from "../common/priorityBadge";
 import OverDueIndicator from "../common/overDueIndicator";
+import type { PriorityType, StatusType } from "../layouts/mainBody/mainBody";
+
+interface IssueCardProp {
+  title: string;
+  priority: PriorityType;
+  status: StatusType;
+  assignee: string;
+  dueDate: string;
+  project: string;
+  description: string;
+  onEdit: () => void;
+}
 export function IssueCard({
   title,
   priority,
   status,
   assignee,
   dueDate,
-}: {
-  title: string;
-  priority: "LOW" | "MEDIUM" | "HIGH";
-  status: "IN-PROGRESS" | "CLOSED";
-  assignee: string;
-  dueDate: string;
-}) {
+  project,
+  description,
+  onEdit
+}: IssueCardProp) {
   return (
     <div className={styles.card}>
       <div className={styles.badgeContainer}>
         <PriorityBadge priority={priority} />
+        <div>
+          <button
+            className={styles.editButton}
+            onClick={onEdit}
+          >
+            Edit
+          </button>
+          <p>{project}</p>
+        </div>
       </div>
       <div className={styles.headerContainer}>
         <h3 className={styles.issueHeader}>{title}</h3>
+      </div>
+      <div className={styles.descriptionContainer}>
+        <p>{description}</p>
       </div>
       <div className={styles.cardBodyContainer}>
         <div className={styles.assigneeDiv}>
@@ -33,7 +54,7 @@ export function IssueCard({
         <div className={styles.calendarDiv}>
           <Calendar />
           <p className={styles.datePara}>{dueDate}</p>
-          <OverDueIndicator dueDate={dueDate} status={status}/>
+          <OverDueIndicator dueDate={dueDate} status={status} />
         </div>
       </div>
       <div className={styles.statusContainer}>

@@ -5,9 +5,12 @@ import { SortComponentRender } from "../sortComponent/sortComponent";
 import type { PriorityType, StatusType } from "../layouts/mainBody/mainBody";
 import type React from "react";
 import { useState } from "react";
+import CreateForm from "../formComponent/formComponent";
 export type IssueDataType = {
   id: string;
   title: string;
+  description: string;
+  project: string;
   status: StatusType;
   priority: PriorityType;
   dueDate: string;
@@ -19,7 +22,7 @@ export interface IssueListProp {
   handleSelect: (e: React.ChangeEvent<HTMLSelectElement>) => void;
   handleSubmit: (e: React.SubmitEvent<HTMLFormElement>) => void;
   setSearchVal: (val: string) => void;
-  handleCreate: (data: IssueDataType) => void;
+  handleCreate: (data: IssueDataType,isUpdate:boolean) => void;
 }
 
 export function IssueCardContainer({
@@ -30,89 +33,28 @@ export function IssueCardContainer({
   handleCreate,
 }: IssueListProp) {
   const [showOverlay, setshowOverlay] = useState<boolean>(false);
-  const [title, setTitle] = useState<string>();
-  const [priority, setPriority] = useState<PriorityType>();
-  const [assignee, setAssignee] = useState<string>();
-  const [dueDate, setDueDate] = useState<string>();
-  const issueSubmit = (e: React.SubmitEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    const newData = {
-      id: String(Date.now()),
-      title,
-      assignee,
-      dueDate,
-      priority: priority ? priority : "MEDIUM",
-      status: "IN-PROGRESS" as StatusType,
-    };
-    console.log(newData);
-    handleCreate(newData as IssueDataType);
-    setshowOverlay(false);
+  const [ticket, setTicket] = useState<IssueDataType>();
+  const handleEditClick = (tck: IssueDataType) => {
+    setTicket(tck);
+    setshowOverlay(true);
   };
   return (
     <section className={styles.cardContainerSection}>
       <h2 className={styles.issueContainerHeader}>Recent Issues</h2>
       <div className={styles.headingFieldContainer}>
         <div className={styles.createIssueDiv}>
-          <button className={styles.createButton} onClick={() => setshowOverlay(true)}>Create</button>
+          <button
+            className={styles.createButton}
+            onClick={() => {setshowOverlay(true);setTicket(undefined)}}
+          >
+            Create
+          </button>
           {showOverlay && (
-            <div className={styles.overlayDiv}>
-              <div className={styles.formContainer}>
-                <div className={styles.closeDiv}>
-                  <button
-                    className={styles.closeButton}
-                    onClick={() => setshowOverlay(false)}
-                  >
-                    X
-                  </button>
-                </div>
-                <form onSubmit={issueSubmit}>
-                  <label>
-                    Issue*
-                    <input
-                      type="text"
-                      name="title"
-                      required
-                      onChange={(e) => setTitle(e.target.value)}
-                    />
-                  </label>
-                  <label>
-                    Assignee*
-                    <input
-                      type="text"
-                      required
-                      onChange={(e) => setAssignee(e.target.value)}
-                    />
-                  </label>
-                  <label>
-                    Due Date*
-                    <input
-                      type="date"
-                      required
-                      onChange={(e) => setDueDate(e.target.value)}
-                    />
-                  </label>
-                  <div className={styles.labelContainer}>
-                    <label htmlFor="priorityDiv">Priority</label>
-                    <select
-                      name="priority"
-                      id="priorityDiv"
-                      defaultValue="MEDIUM"
-                      onChange={(e) =>
-                        setPriority(e.target.value as PriorityType)
-                      }
-                      required
-                    >
-                      <option value="HIGH">High</option>
-                      <option value="MEDIUM">Medium</option>
-                      <option value="LOW">Low</option>
-                    </select>
-                  </div>
-                  <button type="submit" className={styles.createButton}>
-                    Add
-                  </button>
-                </form>
-              </div>
-            </div>
+            <CreateForm
+              handleCreate={handleCreate}
+              setshowOverlay={setshowOverlay}
+              ticket={null}
+            />
           )}
         </div>
         <div className={styles.searchFieldContainer}>
@@ -122,8 +64,14 @@ export function IssueCardContainer({
               id="Search"
               onChange={(e) => setSearchVal(e.target.value)}
             />
-            <button type="submit" className={styles.searchButton}>Search</button>
-            <button type="reset"className={styles.searchButton} onClick={() => setSearchVal("")}>
+            <button type="submit" className={styles.searchButton}>
+              Search
+            </button>
+            <button
+              type="reset"
+              className={styles.searchButton}
+              onClick={() => setSearchVal("")}
+            >
               Clear
             </button>
           </form>
@@ -145,15 +93,20 @@ export function IssueCardContainer({
               <IssueCard
                 key={issue.id}
                 title={issue.title}
+                description={issue.description}
+                project={issue.project}
                 status={issue.status}
                 priority={issue.priority}
                 dueDate={issue.dueDate}
                 assignee={issue.assignee}
+                onEdit={()=>handleEditClick(issue)}
               />
             );
           })
+
         )}
       </div>
+      {showOverlay && !!ticket && (<CreateForm handleCreate={handleCreate} setshowOverlay={setshowOverlay} ticket={ticket}/>)}
     </section>
   );
 }
