@@ -1,0 +1,147 @@
+@import "../../index.css";
+.card {
+  color: var(--text);
+  margin: 12px 24px;
+  padding: 6px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  display: flex;
+  gap: 12px;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background-color: var(--bg-card);
+}
+.badgeContainer{
+  padding: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+}
+.headerContainer {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  gap: 24px;
+  align-items: center;
+  font-weight: 700;
+  width: 100%;
+}
+.headerContainer h3{
+  color:var(--heading-side);
+  font-size: 1.6em;
+}
+.cardBodyContainer {
+  display: flex;
+  justify-content: space-between;
+  min-width: 50%;
+}
+.assigneeDiv,.calendarDiv{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px
+}
+.statusContainer{
+  width: 100%;
+  padding: 12px;
+  display: flex;
+  justify-content: center;
+}
+
+.cardContainerSection {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+}
+.issueCardContainer {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  background-color: var(--bg-section);
+  overflow: hidden;
+  border-radius: 12px;
+  padding: 12px 0px;
+}
+.issueContainerHeader {
+  color: var(--heading-side);
+  font-size: 2em;
+}
+.headingFieldContainer{
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  margin: 12px;
+}
+.sortFieldContainer{
+  width: 200px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 2px;
+}
+.overlayDiv{
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  background-color: rgba(0,0,0,0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.formContainer{
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+.formContainer form{
+  background-color: var(--bg-section);
+  display: flex;
+  justify-content: center;
+  flex-direction: column;
+  gap: 12px;
+  padding: 24px;
+  border-radius: 12px;
+}
+label,.labelContainer{
+  display: flex;
+  gap: 12px;
+}
+.createButton,.searchButton{
+  width: fit-content;
+  align-self: center;
+  padding: 6px 16px;
+  background-color: var(--bg-card);
+  color: var(--text);
+  border: 2px solid var(--border);
+  border-radius: 3px;
+  cursor: pointer;
+}
+input,select{
+  background-color: var(--bg-card);
+  color: var(--text);
+  border-style: none;
+  border: 1px solid var(--text);
+  border-radius: 6px;
+}
+
+input:focus{
+  border-style: none;
+}
+.closeButton{
+  padding: 6px 10px;
+  background-color: var(--bg-card);
+  color: var(--text);
+  font-weight: 900;
+  border-radius: 6px;
+  border-style: none;
+  cursor: pointer;
+  position: absolute;
+  top: 0;
+  right: 0;
+}
