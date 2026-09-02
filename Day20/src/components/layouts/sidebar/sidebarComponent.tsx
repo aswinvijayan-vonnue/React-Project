@@ -7,6 +7,7 @@ export interface FilterComponentProp {
   handleClick: (e: React.MouseEvent<HTMLButtonElement>) => void;
   statusFilter: StatusType[];
   priorityFilter: PriorityType[];
+  path:string;
 }
 
 export function SideBar({
@@ -14,16 +15,18 @@ export function SideBar({
   handleClick,
   statusFilter,
   priorityFilter,
+  path
 }: FilterComponentProp) {
   return (
     <div className={style.sideBar}>
       <div className={style.navContainer}>
-        <FilterComponent
+        {path==='/issues'&&(<FilterComponent
           handleChange={handleChange}
           handleClick={handleClick}
           statusFilter={statusFilter}
           priorityFilter={priorityFilter}
-        />
+          path={path}
+        />)}
       </div>
     </div>
   );
