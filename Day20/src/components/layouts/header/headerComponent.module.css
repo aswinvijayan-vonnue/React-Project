@@ -4,7 +4,13 @@
   font-size: 1.5em;
   color: var(--heading-main);
   display: flex;
-  justify-content: center;
+  justify-content: space-between;
   align-items: center;
   width: 100%;
+  position: relative;
+}
+.mainHeading{
+  flex-grow: 1;
+  display: flex;
+  justify-content: center;
 }

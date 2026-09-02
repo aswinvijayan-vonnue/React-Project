@@ -10,6 +10,9 @@ import { filterIssue, sortIssue } from "./utils/filterIssue";
 import { MainBody } from "./components/layouts/mainBody/mainBody";
 import LoginPage from "./pages/Authentication/loginPage";
 import SignUpPage from "./pages/Authentication/signupPage";
+import ProfilePage from "./pages/profilePage";
+import NotFoundPage from "./pages/notFoundPage";
+import IssueDetails from "./pages/issueDetailPage";
 import AppLayout from "./components/layouts/appLayout/AppLayout";
 import issueData from "./Data/issues.json";
 
@@ -83,7 +86,9 @@ function App() {
     <>
       <Routes>
         <Route path="/login" element={<LoginPage />}></Route>
-        <Route path="/signup" element={<SignUpPage/>}></Route>
+        <Route path="/signup" element={<SignUpPage />}></Route>
+        <Route path="/profile" element={<ProfilePage />}></Route>
+        <Route path="/details/:issueId" element={<IssueDetails/>}></Route>
         <Route path="/" element={<AppLayout />}>
           <Route
             path="/"
@@ -111,6 +116,7 @@ function App() {
             ></Route>
           </Route>
         </Route>
+        <Route path="*" element={<NotFoundPage />}></Route>
       </Routes>
     </>
   );

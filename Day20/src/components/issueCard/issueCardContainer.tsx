@@ -5,6 +5,7 @@ import { SortComponentRender } from "../sortComponent/sortComponent";
 import type { PriorityType, StatusType } from "../layouts/mainBody/mainBody";
 import type React from "react";
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import CreateForm from "../formComponent/formComponent";
 export type IssueDataType = {
   id: string;
@@ -22,7 +23,7 @@ export interface IssueListProp {
   handleSelect: (e: React.ChangeEvent<HTMLSelectElement>) => void;
   handleSubmit: (e: React.SubmitEvent<HTMLFormElement>) => void;
   setSearchVal: (val: string) => void;
-  handleCreate: (data: IssueDataType,isUpdate:boolean) => void;
+  handleCreate: (data: IssueDataType, isUpdate: boolean) => void;
 }
 
 export function IssueCardContainer({
@@ -34,9 +35,14 @@ export function IssueCardContainer({
 }: IssueListProp) {
   const [showOverlay, setshowOverlay] = useState<boolean>(false);
   const [ticket, setTicket] = useState<IssueDataType>();
+  const navigate = useNavigate();
   const handleEditClick = (tck: IssueDataType) => {
     setTicket(tck);
     setshowOverlay(true);
+  };
+  const handleDetailClick = (id: string) => {
+    console.log("clicked");
+    navigate(`/issue/${id}`);
   };
   return (
     <section className={styles.cardContainerSection}>
@@ -45,7 +51,10 @@ export function IssueCardContainer({
         <div className={styles.createIssueDiv}>
           <button
             className={styles.createButton}
-            onClick={() => {setshowOverlay(true);setTicket(undefined)}}
+            onClick={() => {
+              setshowOverlay(true);
+              setTicket(undefined);
+            }}
           >
             Create
           </button>
@@ -99,14 +108,20 @@ export function IssueCardContainer({
                 priority={issue.priority}
                 dueDate={issue.dueDate}
                 assignee={issue.assignee}
-                onEdit={()=>handleEditClick(issue)}
+                onEdit={() => handleEditClick(issue)}
+                onClick={() => handleDetailClick(issue.id)}
               />
             );
           })
-
         )}
       </div>
-      {showOverlay && !!ticket && (<CreateForm handleCreate={handleCreate} setshowOverlay={setshowOverlay} ticket={ticket}/>)}
+      {showOverlay && !!ticket && (
+        <CreateForm
+          handleCreate={handleCreate}
+          setshowOverlay={setshowOverlay}
+          ticket={ticket}
+        />
+      )}
     </section>
   );
 }

@@ -33,7 +33,7 @@
     min-height: fit-content;
     flex-shrink: 0;
 }
-form{
+.loginForm{
     display: flex;
     flex-direction: column;
     gap: 24px;
@@ -44,10 +44,10 @@ form{
     grid-template-columns: 100px 200px 1fr;
     gap: 12px;
 }
-label{
+.loginLabel{
     font-size: 1.3em;
 }
-.submitButton{
+.logInButton{
     width: fit-content;
     padding: 6px 24px;
     background-color: #0000ff;

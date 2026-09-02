@@ -1,41 +1,52 @@
 import styles from "./authentication.module.css";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { useState } from "react";
-
-type RoleType = "MANAGER" | "DEVELOPER";
+import type { RoleType } from "../../types/types";
 type InputDataType = {
   email: string;
   password: string;
   role: RoleType;
+  name: string;
 };
 const SignUpPage = () => {
   const [email, setEmail] = useState<string>();
   const [password, setPassword] = useState<string>();
-  const [role, setRole] = useState<RoleType>();
+  const [role, setRole] = useState<RoleType>("DEVELOPER");
+  const [name, setName] = useState<string>();
   const [error, setError] = useState<Record<string, string>>({});
+  const navigate = useNavigate();
   const validateData = (data: InputDataType) => {
     console.log(data);
+    const newErrors: Record<string, string> = {};
     const emailRegex = /^[a-zA-Z0-9.]+@[a-zA-Z0-9]+\.[a-z]{2,}$/;
+    if (!data.name.trim()) newErrors.name = "Name field is required";
     if (!data.email.trim() || !emailRegex.test(data.email))
-      setError({ email: "Invalid email" });
+      newErrors.email = "Invalid email";
     if (!data.password.trim()) {
-      setError({ password: "Invalid password entry" });
+      newErrors.password = "Invalid password entry";
     } else if (data.password.length < 8)
-      setError({ password: "Password should contain atleast 8 characters" });
+      newErrors.password = "Password should contain atleast 8 characters";
+    if (!(data.role == "DEVELOPER" || data.role == "MANAGER"))
+      newErrors.role = "Invalid user role";
+    setError(newErrors);
+    console.log(newErrors);
+
+    return Object.keys(error).length === 0;
   };
   const handleSubmit = (e: React.SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
     setError({});
-    const data= { email, password, role } as InputDataType;
-    validateData( data as InputDataType);
-    const hasError=Object.keys(error).length>0;
-    if(hasError) return;
+    const data = { email, password, role, name } as InputDataType;
+    const isValid = validateData(data as InputDataType);
+    if (!isValid) return;
     console.log(error);
     setEmail("");
     setPassword("");
+    setName("");
     setRole("DEVELOPER");
 
     e.currentTarget.reset();
+    navigate("/");
   };
   return (
     <div className={styles.loginPage}>
@@ -44,7 +55,24 @@ const SignUpPage = () => {
         <div className={styles.loginFormContainer}>
           <form className={styles.loginForm} onSubmit={handleSubmit}>
             <div className={styles.formGroup}>
-              <label htmlFor="email">Email</label>
+              <label htmlFor="name" className={styles.loginLabel}>
+                Name
+              </label>
+              <input
+                type="text"
+                required
+                name="name"
+                value={name || ""}
+                onChange={(e) => setName(e.target.value)}
+              />
+              {error && error.name && (
+                <span className={styles.errorMsg}>{error.name}</span>
+              )}
+            </div>
+            <div className={styles.formGroup}>
+              <label htmlFor="email" className={styles.loginLabel}>
+                Email
+              </label>
               <input
                 type="text"
                 required
@@ -57,7 +85,9 @@ const SignUpPage = () => {
               )}
             </div>
             <div className={styles.formGroup}>
-              <label htmlFor="password">Password</label>
+              <label htmlFor="password" className={styles.loginLabel}>
+                Password
+              </label>
               <input
                 type="password"
                 required
@@ -71,18 +101,23 @@ const SignUpPage = () => {
               )}
             </div>
             <div className={styles.formGroup}>
-              <label htmlFor="role">Role</label>
+              <label htmlFor="role" className={styles.loginLabel}>
+                Role
+              </label>
               <select
                 name="role"
                 id="role"
-                onChange={(e) => setRole(e.target.role as RoleType)}
-                defaultValue="DEVELOPER"
+                onChange={(e) => setRole(e.target.value as RoleType)}
+                value={role}
               >
                 <option value="DEVELOPER">Developer</option>
                 <option value="MANAGER">Manager</option>
               </select>
+               {error && error.role && (
+                <span className={styles.errorMsg}>{error.role}</span>
+              )}
             </div>
-            <button type="submit" className={styles.submitButton}>
+            <button type="submit" className={styles.logInButton}>
               Signup
             </button>
           </form>

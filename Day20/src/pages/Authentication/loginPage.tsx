@@ -1,10 +1,11 @@
 import styles from "./authentication.module.css";
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 function LoginPage() {
   const [email, setEmail] = useState<string>();
   const [password, setPassword] = useState<string>();
-  const [error, setError] = useState<Record<string, string>>();
+  const [error, setError] = useState<Record<string, string>>({});
+  const navigate = useNavigate();
   const handleSubmit = (e: React.SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
     setError({});
@@ -12,10 +13,13 @@ function LoginPage() {
     if (!email || !emailRegex.test(email))
       setError({ email: "Email is not valid" });
     if (!password) setError({ password: "Invalid password" });
+    const hasError = Object.keys(error).length > 0;
+    if (hasError) return;
     setEmail("");
     setPassword("");
 
     e.currentTarget.reset();
+    navigate("/");
   };
   return (
     <div className={styles.loginPage}>
@@ -24,7 +28,9 @@ function LoginPage() {
         <div className={styles.loginFormContainer}>
           <form className={styles.loginForm} onSubmit={handleSubmit}>
             <div className={styles.formGroup}>
-              <label htmlFor="email">Email</label>
+              <label htmlFor="email" className={styles.loginLabel}>
+                Email
+              </label>
               <input
                 type="text"
                 required
@@ -37,7 +43,9 @@ function LoginPage() {
               )}
             </div>
             <div className={styles.formGroup}>
-              <label htmlFor="password">Password</label>
+              <label htmlFor="password" className={styles.loginLabel}>
+                Password
+              </label>
               <input
                 type="password"
                 required
@@ -50,13 +58,16 @@ function LoginPage() {
                 <span className={styles.errorMsg}>{error.password}</span>
               )}
             </div>
-            <button type="submit" className={styles.submitButton}>
+            <button type="submit" className={styles.logInButton}>
               Log in
             </button>
           </form>
         </div>
         <div className={styles.newUserQueryDiv}>
-          <span>New User ?</span> <Link to="/signup" className={styles.signupQuery}>Sign up</Link>{" "}
+          <span>New User ?</span>{" "}
+          <Link to="/signup" className={styles.signupQuery}>
+            Sign up
+          </Link>{" "}
         </div>
       </div>
     </div>
