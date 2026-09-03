@@ -1,0 +1,41 @@
+@import "../../index.css";
+.inputContainer {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 12px;
+}
+.checkBoxStyle {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+.checkbox_box {
+  width: 20px;
+  height: 20px;
+  border: 1px solid var(--border);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.checkbox_box::after{
+    content: "✔";
+    transition: 2s ease all;
+    opacity: 0;
+    transition: all 0.3s ease;
+    font-weight: 900;
+}
+
+.checkBoxStyle:checked + .checkbox_box::after{
+   opacity: 1;
+}
+.clearButton{
+    padding: 6px;
+    background-color: var(--bg);
+    color: var(--text);
+    border-style: none;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}

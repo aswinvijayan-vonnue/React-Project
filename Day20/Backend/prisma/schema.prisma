@@ -1,0 +1,67 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum ROLE {
+  DEVELOPER
+  MANAGER
+  GUEST
+}
+
+model User {
+  id Int @id @default(autoincrement())
+  name String
+  email String @unique
+  password String
+  role ROLE @default(GUEST)
+  ownedProjects Project[]
+  raisedIssues Issue[]
+}
+
+enum STATUS {
+  ACTIVE
+  CLOSED
+}
+
+model Project {
+  id String @id @default(uuid())
+  title String @unique
+  description String
+  assigneeId Int
+  status STATUS @default(ACTIVE)
+  assignedTo User @relation(fields: [assigneeId],references: [id])
+  issues Issue[]
+}
+
+enum ISSUESTATE {
+  IN_PROGRESS
+  COMPLETED
+}
+enum PRIORITY {
+  HIGH
+  MEDIUM
+  LOW
+}
+
+model Issue {
+  id String @id @default(uuid())
+  title String
+  description String
+  raisedById Int
+  duedate DateTime
+  status ISSUESTATE @default(IN_PROGRESS)
+  priority PRIORITY @default(MEDIUM)
+  relatedProjectId String
+  raisedBy User @relation(fields: [raisedById],references: [id])
+  relatedProject Project @relation(fields: [relatedProjectId],references: [id])
+}

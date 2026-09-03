@@ -1,0 +1,50 @@
+@import "../../index.css";
+
+.projectCard {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 400px;
+  gap: 12px;
+  background-color: var(--bg-card);
+  border-radius: 12px;
+  position: relative;
+  border: 1px solid var(--border);
+}
+.projectTitle {
+  font-size: 2em;
+  color: var(--heading-side);
+  font-weight: 700;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.projectDetailsDiv {
+  width: 60%;
+  display: flex;
+  justify-content: space-between;
+  color: var(--text);
+  font-size: 1.5em;
+}
+.projectContainer {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(300px, 1fr));
+  border-radius: 10px;
+  gap: 12px;
+  padding: 24px;
+  background-color: var(--bg-section);
+  overflow: hidden;
+}
+
+.projectSession {
+  display: flex;
+  flex-direction: column;
+}
+
+.projectContainerHeader {
+  color: var(--heading-side);
+  font-size: 2em;
+  text-align: center;
+}

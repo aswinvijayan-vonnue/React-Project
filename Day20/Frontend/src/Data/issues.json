@@ -1,0 +1,52 @@
+[
+  {
+    "id": "issue-101",
+    "title": "Login button not responding on mobile Safari",
+    "description": "The login button does not respond when tapped on devices using mobile Safari, preventing users from signing in.",
+    "status": "IN-PROGRESS",
+    "priority": "HIGH",
+    "project": "Find My Dr",
+    "assignee": "Priya Sharma",
+    "dueDate": "2026-08-05"
+  },
+  {
+    "id": "issue-102",
+    "title": "Dark mode toggle resets on page refresh",
+    "description": "The selected dark mode preference is lost whenever the page is refreshed, causing the interface to revert to the default theme.",
+    "status": "CLOSED",
+    "priority": "MEDIUM",
+    "assignee": "Arjun Nair",
+    "project": "React-Project",
+    "dueDate": "2026-08-30"
+  },
+  {
+    "id": "issue-103",
+    "title": "Contrast ratio fails WCAG AA on card headings",
+    "description": "Card headings do not meet the minimum WCAG AA contrast ratio requirements, making the text difficult to read for some users.",
+    "status": "IN-PROGRESS",
+    "priority": "HIGH",
+    "assignee": "Meera Iyer",
+    "project": "Prisma-Project",
+    "dueDate": "2026-09-10"
+  },
+  {
+    "id": "issue-104",
+    "title": "API returns 500 on empty search query",
+    "description": "The search API returns an HTTP 500 Internal Server Error when a request is submitted with an empty search query instead of handling the request gracefully.",
+    "status": "CLOSED",
+    "priority": "LOW",
+    "assignee": "Rahul Menon",
+    "project": "Find My Dr",
+    "dueDate": "2026-08-25"
+  },
+  {
+    "id": "issue-105",
+    "title": "Missing <main> landmark flagged by accessibility audit",
+    "description": "The application is missing the main landmark element, which has been identified by the accessibility audit and may negatively affect screen reader navigation.",
+    "status": "IN-PROGRESS",
+    "priority": "MEDIUM",
+    "assignee": "Divya Krishnan",
+    "project": "React-Project",
+    "dueDate": "2026-09-15"
+  }
+]

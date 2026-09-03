@@ -1,0 +1,2 @@
+-- AlterTable
+ALTER TABLE "Issue" ADD COLUMN     "status" "ISSUESTATE" NOT NULL DEFAULT 'IN_PROGRESS';
