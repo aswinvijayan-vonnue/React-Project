@@ -1,0 +1,5 @@
+-- CreateEnum
+CREATE TYPE "PRIORITY" AS ENUM ('HIGH', 'MEDIUM', 'LOW');
+
+-- AlterTable
+ALTER TABLE "Issue" ADD COLUMN     "priority" "PRIORITY" NOT NULL DEFAULT 'MEDIUM';
