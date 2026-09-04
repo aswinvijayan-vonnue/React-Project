@@ -1,10 +1,7 @@
 import { Routes, Route } from "react-router-dom";
-import { useState, useMemo, useEffect } from "react";
-import type {
-  PriorityType,
-} from "./components/layouts/mainBody/mainBody";
+import { useState, useMemo } from "react";
+import type { PriorityType } from "./components/layouts/mainBody/mainBody";
 import type { SortType } from "./types/types";
-import type { IssueDataType } from "./components/issueCard/issueCardContainer";
 import { filterIssue, sortIssue } from "./utils/filterIssue";
 import { MainBody } from "./components/layouts/mainBody/mainBody";
 import LoginPage from "./pages/Authentication/loginPage";
@@ -13,8 +10,9 @@ import ProfilePage from "./pages/profilePage";
 import NotFoundPage from "./pages/notFoundPage";
 import IssueDetails from "./pages/issueDetailPage";
 import AppLayout from "./components/layouts/appLayout/AppLayout";
-import { getAllIssues } from "./api/issueApi";
 import type { IssueType } from "./types/types";
+import useIssues from "./hooks/useIssuesHook";
+import useDebounce from "./hooks/useDebounceHook";
 
 import ProjectSession from "./components/projectCard/projectCardContainer";
 import { IssueCardContainer } from "./components/issueCard/issueCardContainer";
@@ -23,29 +21,8 @@ function App() {
   const [priorityFilter, setPriorityFilter] = useState<PriorityType[]>([]);
   const [sortBy, setSortBy] = useState<SortType>("DUE");
   const [searchVal, setSearchVal] = useState("");
-  const [data, setData] = useState<IssueDataType[]>([]);
-  useEffect(() => {
-    const controller = new AbortController();
-    getAllIssues(controller.signal)
-      .then(setData)
-      .catch((error) => {
-        if (error.name === "AbortError") return;
-        console.error(error);
-      });
-
-    return () => controller.abort();
-  }, []);
-  console.log(data[0]);
-  const handleCreate = (newIssue: IssueDataType, isUpdate: boolean) => {
-    if (isUpdate) {
-      setData((prevData) => {
-        const updated = prevData.map((item) =>
-          item.id === newIssue.id ? newIssue : item,
-        );
-        return updated;
-      });
-    } else setData((prevData) => [...prevData, newIssue]);
-  };
+  const debouncedSearchVal=useDebounce(searchVal);
+  const { data, isLoading, error, addOrUpdateissue } = useIssues();
   const handleClick = (e: React.MouseEvent<HTMLButtonElement>) => {
     const field = e.currentTarget.getAttribute("name");
     if (field === "status") setStatusFilter([]);
@@ -56,11 +33,11 @@ function App() {
       {
         ...(statusFilter.length > 0 && { status: statusFilter }),
         ...(priorityFilter.length > 0 && { priority: priorityFilter }),
-        ...(searchVal.length > 0 && { searchData: searchVal }),
+        ...(debouncedSearchVal.length > 0 && { searchData: debouncedSearchVal }),
       },
       data,
     );
-  }, [statusFilter, priorityFilter, searchVal, data]);
+  }, [statusFilter, priorityFilter, debouncedSearchVal, data]);
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const name = e.target.name;
     const checked = e.target.checked;
@@ -92,6 +69,8 @@ function App() {
   const updatedData = useMemo(() => {
     return sortIssue(sortBy, filteredData);
   }, [sortBy, filteredData]);
+  if (isLoading) return <div>Loading...</div>;
+  if (error) return <div>Error:{error}</div>;
   return (
     <>
       <Routes>
@@ -120,7 +99,7 @@ function App() {
                   handleSelect={handleSelect}
                   handleSubmit={handleSubmit}
                   setSearchVal={setSearchVal}
-                  handleCreate={handleCreate}
+                  handleCreate={addOrUpdateissue}
                 />
               }
             ></Route>

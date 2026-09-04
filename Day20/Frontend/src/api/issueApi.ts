@@ -26,7 +26,6 @@ export async function getAllIssues(signal?: AbortSignal) {
     signal,
   });
   const data: IssueDataType[] = res.data.map((issue) => {
-    console.log(issue);
     const d = new Date(issue.duedate);
     const yyyy = d.getFullYear();
     const mm = String(d.getMonth() + 1);

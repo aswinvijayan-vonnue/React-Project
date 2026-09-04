@@ -1,28 +1,18 @@
 import styles from "./issueDetail.module.css";
-import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import { PriorityBadge } from "../components/common/priorityBadge";
 import { StatusBadge } from "../components/common/priorityBadge";
 import OverDueIndicator from "../components/common/overDueIndicator";
 import User from "../components/common/badge";
 import Calendar from "../components/common/calendar";
-import type { IssueDataType } from "../components/issueCard/issueCardContainer";
-import { getIssueById } from "../api/issueApi";
-
+import useIssue from "../hooks/useSingleIssueHook";
+import useDocumentTitle from "../hooks/useDocumentTitleHook";
 const IssueDetails = () => {
   const { issueId } = useParams();
-  const [issue, setIssue] = useState<IssueDataType | null>();
-  console.log(issueId);
-  useEffect(() => {
-    if (!issueId) return;
-    const controller = new AbortController();
-    getIssueById(issueId, controller.signal)
-      .then(setIssue)
-      .catch((error) => {
-        if (error.name === "AbortError") return;
-        console.error(error);
-      });
-  }, [issueId]);
+  const { issue, isLoading, error } = useIssue(issueId!);
+  useDocumentTitle("Issue detail page");
+  if (isLoading) return <div>Loading.....</div>;
+  if (error) return <div>Error:{error}</div>;
   if (!issue) return <div>Issue not found</div>;
 
   return (
