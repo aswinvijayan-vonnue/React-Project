@@ -2,7 +2,9 @@ import styles from "./authentication.module.css";
 import { Link, useNavigate } from "react-router-dom";
 import { useState } from "react";
 import type { RoleType } from "../../types/types";
-type InputDataType = {
+import { signup } from "../../api/authApi";
+import useAuth from "../../hooks/sessionHook";
+export type InputDataType = {
   email: string;
   password: string;
   role: RoleType;
@@ -14,6 +16,7 @@ const SignUpPage = () => {
   const [role, setRole] = useState<RoleType>("DEVELOPER");
   const [name, setName] = useState<string>();
   const [error, setError] = useState<Record<string, string>>({});
+  const { handleLogin } = useAuth();
   const navigate = useNavigate();
   const validateData = (data: InputDataType) => {
     console.log(data);
@@ -26,8 +29,7 @@ const SignUpPage = () => {
       newErrors.password = "Invalid password entry";
     } else if (data.password.length < 8)
       newErrors.password = "Password should contain atleast 8 characters";
-    if (!(data.role == "DEVELOPER" || data.role == "MANAGER"))
-      newErrors.role = "Invalid user role";
+    if (!(data.role == "DEVELOPER" || data.role == "MANAGER")) setRole("GUEST");
     setError(newErrors);
     console.log(newErrors);
 
@@ -44,9 +46,18 @@ const SignUpPage = () => {
     setPassword("");
     setName("");
     setRole("DEVELOPER");
+    signup(data)
+      .then((res) => {
+        handleLogin(res.payload.token);
+        navigate("/");
+      })
+      .catch((error) =>
+        error instanceof Error
+          ? console.log(error.message)
+          : console.log("Login failed"),
+      );
 
     e.currentTarget.reset();
-    navigate("/");
   };
   return (
     <div className={styles.loginPage}>
@@ -113,7 +124,7 @@ const SignUpPage = () => {
                 <option value="DEVELOPER">Developer</option>
                 <option value="MANAGER">Manager</option>
               </select>
-               {error && error.role && (
+              {error && error.role && (
                 <span className={styles.errorMsg}>{error.role}</span>
               )}
             </div>

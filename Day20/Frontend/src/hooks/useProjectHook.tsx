@@ -1,11 +1,13 @@
 import { useState, useEffect } from "react";
 import { getAllProjects } from "../api/projectApi";
 import type { ProjectRenderType } from "../types/types";
+import useAuth from "./sessionHook";
 
 const useProject = () => {
   const [projects, setProjects] = useState<ProjectRenderType[]>([]);
   const [error, setErrors] = useState<string | null>();
   const [isLoading, setIsLoading] = useState<boolean>(true);
+  const {token}=useAuth();
 
   useEffect(() => {
     const controller = new AbortController();
@@ -13,7 +15,7 @@ const useProject = () => {
       setIsLoading(true);
       setErrors(null);
       try {
-        const data = await getAllProjects(controller.signal);
+        const data = await getAllProjects(token,controller.signal);
         setProjects(data);
       } catch (err) {
         if (err instanceof Error && err.name === "AbortError")
@@ -25,7 +27,7 @@ const useProject = () => {
     }
     fetchProjects();
     return () => controller.abort();
-  }, []);
+  }, [token]);
   return { projects, error, isLoading };
 };
 

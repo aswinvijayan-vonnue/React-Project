@@ -1,7 +1,8 @@
-import { Outlet,useLocation } from "react-router-dom";
+import { Outlet, useLocation,Navigate } from "react-router-dom";
 import style from "./mainBody.module.css";
 import { SideBar } from "../sidebar/sidebarComponent";
 import React from "react";
+import useAuth from "../../../hooks/sessionHook";
 import type { IssueType } from "../../../types/types";
 export type StatusType = "IN-PROGRESS" | "CLOSED";
 export type PriorityType = "LOW" | "MEDIUM" | "HIGH";
@@ -17,7 +18,10 @@ export function MainBody({
   statusFilter,
   priorityFilter,
 }: MainBodyProp) {
-  const currentPath=useLocation();
+  const currentPath = useLocation();
+  const { isAuthenticated,isLoading } = useAuth();
+  if(isLoading) return (<div>Loading.....</div>)
+  if(!isAuthenticated) return <Navigate to='/login'/>
   return (
     <div className={style.main}>
       <SideBar
@@ -28,7 +32,7 @@ export function MainBody({
         path={currentPath.pathname}
       />
       <div className={style.centralMain}>
-        <Outlet/>
+        <Outlet />
       </div>
     </div>
   );

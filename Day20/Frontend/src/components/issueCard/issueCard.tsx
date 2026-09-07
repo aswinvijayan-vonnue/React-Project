@@ -16,7 +16,7 @@ interface IssueCardProp {
   project: string;
   description: string;
   onEdit: () => void;
-  onClick:()=>void;
+  onClick: () => void;
 }
 export function IssueCard({
   title,
@@ -27,17 +27,14 @@ export function IssueCard({
   project,
   description,
   onEdit,
-  onClick
+  onClick,
 }: IssueCardProp) {
   return (
     <div className={styles.card} onClick={onClick}>
       <div className={styles.badgeContainer}>
         <PriorityBadge priority={priority} />
         <div>
-          <button
-            className={styles.editButton}
-            onClick={onEdit}
-          >
+          <button className={styles.editButton} onClick={onEdit}>
             Edit
           </button>
           <p>{project}</p>

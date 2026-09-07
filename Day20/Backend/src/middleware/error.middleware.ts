@@ -32,4 +32,10 @@ export function errorHandler(
     });
     return;
   }
+  if (error instanceof Error) {
+    response.status(500).json({
+      success: false,
+      message: error.message,
+    });
+  }
 }

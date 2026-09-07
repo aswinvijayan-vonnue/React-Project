@@ -1,25 +1,35 @@
 import styles from "./authentication.module.css";
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import { login } from "../../api/authApi";
+import useAuth from "../../hooks/sessionHook";
 function LoginPage() {
-  const [email, setEmail] = useState<string>();
-  const [password, setPassword] = useState<string>();
+  const [email, setEmail] = useState<string>("");
+  const [password, setPassword] = useState<string>("");
   const [error, setError] = useState<Record<string, string>>({});
   const navigate = useNavigate();
+  const {handleLogin}=useAuth();
   const handleSubmit = (e: React.SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
     setError({});
     const emailRegex = /^[a-zA-Z0-9.]+@[a-zA-Z0-9]+\.[a-z]{2,}$/;
     if (!email || !emailRegex.test(email))
       setError({ email: "Email is not valid" });
-    if (!password) setError({ password: "Invalid password" });
+    if (!password || !password.trim())
+      setError({ password: "Invalid password" });
     const hasError = Object.keys(error).length > 0;
     if (hasError) return;
+    login({ email, password })
+      .then((res) => {navigate("/");handleLogin(res.payload.token)})
+      .catch((error) =>
+        error instanceof Error
+          ? console.log(error.message)
+          : console.log("Login failed"),
+      );
     setEmail("");
     setPassword("");
 
     e.currentTarget.reset();
-    navigate("/");
   };
   return (
     <div className={styles.loginPage}>

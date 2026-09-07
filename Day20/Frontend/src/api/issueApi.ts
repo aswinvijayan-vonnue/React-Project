@@ -21,8 +21,11 @@ type IssueApiResponse = {
   };
 };
 
-export async function getAllIssues(signal?: AbortSignal) {
+export async function getAllIssues(token: string | null, signal?: AbortSignal) {
   const res = await apiClient<ApiResponse<IssueApiResponse[]>>("/issues", {
+    headers: {
+      authorization: `Bearer ${token}`,
+    },
     signal,
   });
   const data: IssueDataType[] = res.data.map((issue) => {
@@ -45,9 +48,16 @@ export async function getAllIssues(signal?: AbortSignal) {
   return data;
 }
 
-export async function getIssueById(id: string, signal?: AbortSignal) {
+export async function getIssueById(
+  id: string,
+  token: string | null,
+  signal?: AbortSignal,
+) {
   const res = await apiClient<ApiResponse<IssueApiResponse>>(`/issues/${id}`, {
     signal,
+    headers: {
+      authorization: `Bearer ${token}`,
+    },
   });
   const issue = res.data;
   const d = new Date(issue.duedate);

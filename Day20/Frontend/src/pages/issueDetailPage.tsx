@@ -14,7 +14,6 @@ const IssueDetails = () => {
   if (isLoading) return <div>Loading.....</div>;
   if (error) return <div>Error:{error}</div>;
   if (!issue) return <div>Issue not found</div>;
-
   return (
     <div className={styles.issueDetailPage}>
       <div className={styles.card}>
