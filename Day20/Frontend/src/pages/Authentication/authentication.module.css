@@ -1,0 +1,72 @@
+@import '../../index.css';
+
+.loginPage{
+   display: flex;
+   flex-direction: column;
+   justify-content: center;
+   align-items: center;
+   background-color: var(--bg);
+   height: 100vh;
+}
+
+.loginContainer{
+    background-color: var(--bg-card);
+    min-width: 600px;
+    min-height: 500px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    border-radius: 12px;
+}
+.loginFormContainer{
+    flex-grow: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.loginHeader{
+    color: white;
+    font-size: 2em;
+    padding: 1.2em;
+    min-height: fit-content;
+    flex-shrink: 0;
+}
+.loginForm{
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    align-self: flex-start;
+}
+.formGroup{
+    display: grid;
+    grid-template-columns: 100px 200px 1fr;
+    gap: 12px;
+}
+.loginLabel{
+    font-size: 1.3em;
+}
+.logInButton{
+    width: fit-content;
+    padding: 6px 24px;
+    background-color: #0000ff;
+    color: white;
+    border-style: none;
+    border: 1px solid var(--text);
+    border-radius: 6px;
+    align-self: center;
+    font-size: 1em;
+
+}
+.errorMsg {
+  color: var(--red-color);
+}
+.newUserQueryDiv{
+    display: flex;
+    gap: 12px;
+    font-size: 1.2em;
+}
+.signupQuery{
+    color: rgb(154, 154, 246);
+}
