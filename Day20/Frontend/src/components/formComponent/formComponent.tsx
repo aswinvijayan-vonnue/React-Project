@@ -1,7 +1,8 @@
 import styles from "./formComponent.module.css";
 import { useState } from "react";
 import type { IssueDataType } from "../issueCard/issueCardContainer";
-import type { StatusType, PriorityType } from "../layouts/mainBody/mainBody";
+import type { PriorityType } from "../layouts/mainBody/mainBody";
+import type { IssueType } from "../../types/types";
 
 interface FormRenderProp {
   setshowOverlay: (val: boolean) => void;
@@ -105,7 +106,7 @@ export default function FormRender({
     const newData: IssueDataType = {
       id: isEditMode ? ticket.id: String(Date.now()),
       priority: priority ? priority : "MEDIUM",
-      status: isEditMode? ticket.status:"IN-PROGRESS" as StatusType,
+      status: isEditMode? ticket.status:"IN_PROGRESS" as IssueType,
       title: input.title,
       assignee: input.assignee,
       dueDate: input.dueDate,
@@ -124,7 +125,7 @@ export default function FormRender({
             X
           </button>
         </div>
-        <form onSubmit={issueSubmit}>
+        <form aria-label="create-form" onSubmit={issueSubmit}>
           <label>
             Issue*
             <input

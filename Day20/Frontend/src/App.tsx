@@ -16,12 +16,13 @@ import useDebounce from "./hooks/useDebounceHook";
 
 import ProjectSession from "./components/projectCard/projectCardContainer";
 import { IssueCardContainer } from "./components/issueCard/issueCardContainer";
+import ProtctedRoute from "./components/protectedRoute/protctedRoute";
 function App() {
   const [statusFilter, setStatusFilter] = useState<IssueType[]>([]);
   const [priorityFilter, setPriorityFilter] = useState<PriorityType[]>([]);
   const [sortBy, setSortBy] = useState<SortType>("DUE");
   const [searchVal, setSearchVal] = useState("");
-  const debouncedSearchVal=useDebounce(searchVal);
+  const debouncedSearchVal = useDebounce(searchVal);
   const { data, isLoading, error, addOrUpdateissue } = useIssues();
   const handleClick = (e: React.MouseEvent<HTMLButtonElement>) => {
     const field = e.currentTarget.getAttribute("name");
@@ -33,7 +34,9 @@ function App() {
       {
         ...(statusFilter.length > 0 && { status: statusFilter }),
         ...(priorityFilter.length > 0 && { priority: priorityFilter }),
-        ...(debouncedSearchVal.length > 0 && { searchData: debouncedSearchVal }),
+        ...(debouncedSearchVal.length > 0 && {
+          searchData: debouncedSearchVal,
+        }),
       },
       data,
     );
@@ -76,7 +79,9 @@ function App() {
       <Routes>
         <Route path="/login" element={<LoginPage />}></Route>
         <Route path="/signup" element={<SignUpPage />}></Route>
-        <Route path="/profile" element={<ProfilePage />}></Route>
+        <Route element={<ProtctedRoute />}>
+          <Route path="/profile" element={<ProfilePage />}></Route>
+        </Route>
         <Route path="/details/:issueId" element={<IssueDetails />}></Route>
         <Route path="/" element={<AppLayout />}>
           <Route

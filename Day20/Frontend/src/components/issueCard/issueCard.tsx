@@ -15,7 +15,7 @@ interface IssueCardProp {
   dueDate: string;
   project: string;
   description: string;
-  onEdit: () => void;
+  onEdit: (e:React.MouseEvent<HTMLButtonElement>) => void;
   onClick: () => void;
 }
 export function IssueCard({

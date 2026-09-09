@@ -37,7 +37,8 @@ export function IssueCardContainer({
   const [showOverlay, setshowOverlay] = useState<boolean>(false);
   const [ticket, setTicket] = useState<IssueDataType>();
   const navigate = useNavigate();
-  const handleEditClick = (tck: IssueDataType) => {
+  const handleEditClick = (e:React.MouseEvent<HTMLButtonElement>,tck: IssueDataType) => {
+    e.stopPropagation();
     setTicket(tck);
     setshowOverlay(true);
   };
@@ -68,9 +69,10 @@ export function IssueCardContainer({
           )}
         </div>
         <div className={styles.searchFieldContainer}>
-          <form onSubmit={handleSubmit}>
+          <form aria-label="search-field" onSubmit={handleSubmit}>
             <input
               type="text"
+              aria-label="Search"
               id="Search"
               onChange={(e) => setSearchVal(e.target.value)}
             />
@@ -109,7 +111,7 @@ export function IssueCardContainer({
                 priority={issue.priority}
                 dueDate={issue.dueDate}
                 assignee={issue.assignee}
-                onEdit={() => handleEditClick(issue)}
+                onEdit={(e:React.MouseEvent<HTMLButtonElement>) => handleEditClick(e,issue)}
                 onClick={() => handleDetailClick(issue.id)}
               />
             );

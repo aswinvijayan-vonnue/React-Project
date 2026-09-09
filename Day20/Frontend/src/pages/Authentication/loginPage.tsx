@@ -1,6 +1,6 @@
 import styles from "./authentication.module.css";
 import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import { login } from "../../api/authApi";
 import useAuth from "../../hooks/sessionHook";
 function LoginPage() {
@@ -8,7 +8,7 @@ function LoginPage() {
   const [password, setPassword] = useState<string>("");
   const [error, setError] = useState<Record<string, string>>({});
   const navigate = useNavigate();
-  const {handleLogin}=useAuth();
+  const { handleLogin } = useAuth();
   const handleSubmit = (e: React.SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
     setError({});
@@ -20,7 +20,10 @@ function LoginPage() {
     const hasError = Object.keys(error).length > 0;
     if (hasError) return;
     login({ email, password })
-      .then((res) => {navigate("/");handleLogin(res.payload.token)})
+      .then((res) => {
+        navigate("/");
+        handleLogin(res.payload.token);
+      })
       .catch((error) =>
         error instanceof Error
           ? console.log(error.message)
@@ -44,6 +47,7 @@ function LoginPage() {
               <input
                 type="text"
                 required
+                id="email"
                 name="email"
                 value={email || ""}
                 onChange={(e) => setEmail(e.target.value)}
@@ -75,9 +79,12 @@ function LoginPage() {
         </div>
         <div className={styles.newUserQueryDiv}>
           <span>New User ?</span>{" "}
-          <Link to="/signup" className={styles.signupQuery}>
+          <span
+            onClick={() => navigate("/signup")}
+            style={{ cursor: "pointer", textDecoration: "underline" }}
+          >
             Sign up
-          </Link>{" "}
+          </span>
         </div>
       </div>
     </div>
